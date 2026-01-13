@@ -1,0 +1,1655 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ฐานข้อมูลผู้เชี่ยวชาญ - คณะวิศวกรรมศาสตร์และเทคโนโลยีอุตสาหกรรม มรพส.</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .fade-in {
+            animation: fadeIn 0.6s ease-out;
+        }
+        .gradient-text {
+            background: linear-gradient(to right, #7f1d1d, #ea580c);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+    </style>
+</head>
+<body class="bg-neutral-50 text-neutral-800">
+    <div id="app"></div>
+
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        // Mock Data - ข้อมูลผู้เชี่ยวชาญ
+        const expertsData = [
+            {
+                id: 1,
+                name: "รศ.ดร. วรพล นวัตกรรม",
+                position: "หัวหน้าศูนย์วิจัยปัญญาประดิษฐ์",
+                department: "วิศวกรรมคอมพิวเตอร์",
+                expertise: ["Artificial Intelligence", "Machine Learning", "Data Analytics"],
+                email: "vorapol.n@psru.ac.th",
+                phone: "055-267004 ต่อ 101",
+                education: "Ph.D. in Computer Science, MIT",
+                research: [
+                    "ระบบทำนายผลผลิตทางการเกษตรด้วย AI",
+                    "Chatbot สำหรับการบริการทางการแพทย์"
+                ],
+                category: "Technology",
+                image: "https://api.dicebear.com/7.x/avataaars/svg?seed=Vorapol",
+                availability: "เปิดรับคำปรึกษา",
+                consultationFee: "ฟรี (โครงการแรก)"
+            },
+            {
+                id: 2,
+                name: "ผศ.ดร. กานดา รักโลก",
+                position: "อาจารย์ประจำภาควิชา",
+                department: "เทคโนโลยีอุตสาหการ",
+                expertise: ["Sustainable Energy", "Green Chemistry", "Waste Management"],
+                email: "kanda.r@psru.ac.th",
+                phone: "055-267004 ต่อ 102",
+                education: "Ph.D. in Environmental Eng, Imperial College",
+                research: [
+                    "การเปลี่ยนขยะพลาสติกเป็นเชื้อเพลิง",
+                    "นวัตกรรมบำบัดน้ำเสียชุมชน"
+                ],
+                category: "Environment",
+                image: "https://api.dicebear.com/7.x/avataaars/svg?seed=Kanda",
+                availability: "เปิดรับคำปรึกษา",
+                consultationFee: "ตามโครงการ"
+            },
+            {
+                id: 3,
+                name: "ดร. สมชาย ใจดี",
+                position: "นักวิจัยอาวุโส",
+                department: "เทคโนโลยีไฟฟ้า",
+                expertise: ["Smart Farming", "IoT", "Precision Agriculture"],
+                email: "somchai.j@psru.ac.th",
+                phone: "055-267004 ต่อ 103",
+                education: "Ph.D. in Agriculture, Tokyo University",
+                research: [
+                    "โดรนพ่นปุ๋ยอัตโนมัติ",
+                    "เซนเซอร์วัดความชื้นในดินระบบ LoRaWAN"
+                ],
+                category: "Agriculture",
+                image: "https://api.dicebear.com/7.x/avataaars/svg?seed=Somchai",
+                availability: "เปิดรับคำปรึกษา",
+                consultationFee: "ฟรี (เกษตรกร)"
+            },
+            {
+                id: 4,
+                name: "ศ.ดร. พิมพ์ใจ ดีไซน์",
+                position: "คณบดี",
+                department: "การออกแบบผลิตภัณฑ์และบรรจุภัณฑ์",
+                expertise: ["Design Thinking", "UX/UI Design", "Product Innovation"],
+                email: "pimjai.d@psru.ac.th",
+                phone: "055-267004 ต่อ 100",
+                education: "Ph.D. in Design, Aalto University",
+                research: [
+                    "การออกแบบบรรจุภัณฑ์เพื่อผู้สูงอายุ",
+                    "Platform ส่งเสริมการท่องเที่ยวชุมชน"
+                ],
+                category: "Design",
+                image: "https://api.dicebear.com/7.x/avataaars/svg?seed=Pimjai",
+                availability: "จองล่วงหน้า",
+                consultationFee: "ตามโครงการ"
+            },
+            {
+                id: 5,
+                name: "ดร. ณัฐพล กลไก",
+                position: "อาจารย์",
+                department: "วิศวกรรมโลจิสติกส์และโซ่อุปทาน",
+                expertise: ["Robotics", "Automation", "Mechatronics"],
+                email: "nattapol.k@psru.ac.th",
+                phone: "055-267004 ต่อ 104",
+                education: "Ph.D. in Robotics, CMU",
+                research: [
+                    "หุ่นยนต์กู้ภัยในพื้นที่ภัยพิบัติ",
+                    "ระบบอัตโนมัติในโรงงานอุตสาหกรรม"
+                ],
+                category: "Technology",
+                image: "https://api.dicebear.com/7.x/avataaars/svg?seed=Nattapol",
+                availability: "เปิดรับคำปรึกษา",
+                consultationFee: "ฟรี (โครงการแรก)"
+            },
+            {
+                id: 6,
+                name: "ผศ.ดร. วิภา ชีวภาพ",
+                position: "รองคณบดีฝ่ายวิจัย",
+                department: "เทคโนโลยีเซรามิก",
+                expertise: ["Bio-Plastics", "Food Innovation", "Material Science"],
+                email: "wipa.b@psru.ac.th",
+                phone: "055-267004 ต่อ 105",
+                education: "Ph.D. in Material Science, Mahidol University",
+                research: [
+                    "เซรามิกชีวภาพจากเปลือกไข่",
+                    "วัสดุก่อสร้างประหยัดพลังงาน"
+                ],
+                category: "Environment",
+                image: "https://api.dicebear.com/7.x/avataaars/svg?seed=Wipa",
+                availability: "เปิดรับคำปรึกษา",
+                consultationFee: "ตามโครงการ"
+            }
+        ];
+
+        const innovationsData = [
+            {
+                id: 1,
+                title: "AgriDrone: โดรนเพื่อการเกษตรแม่นยำ",
+                description: "โดรนอัตโนมัติพร้อมระบบ AI วิเคราะห์สุขภาพพืชและฉีดพ่นสารเคมีเฉพาะจุด ช่วยลดต้นทุนเกษตรกรได้ 40%",
+                owner: "ดร. สมชาย ใจดี",
+                category: "Agriculture",
+                status: "พร้อมถ่ายทอดเทคโนโลยี",
+                image: "https://images.unsplash.com/photo-1579829366248-204fe8413f31?auto=format&fit=crop&q=80&w=300&h=200",
+                email: "somchai.j@psru.ac.th"
+            },
+            {
+                id: 2,
+                title: "BioWrap: ฟิล์มถนอมอาหารกินได้",
+                description: "บรรจุภัณฑ์ชีวภาพจากเปลือกผลไม้ สามารถย่อยสลายได้ 100% และรับประทานได้ ยืดอายุอาหารได้นานขึ้น 2 เท่า",
+                owner: "ผศ.ดร. วิภา ชีวภาพ",
+                category: "Environment",
+                status: "อยู่ระหว่างจดสิทธิบัตร",
+                image: "https://images.unsplash.com/photo-1628102491629-778571d893a3?auto=format&fit=crop&q=80&w=300&h=200",
+                email: "wipa.b@psru.ac.th"
+            },
+            {
+                id: 3,
+                title: "MediChat: AI ผู้ช่วยคัดกรองโรคเบื้องต้น",
+                description: "แชทบอทปัญญาประดิษฐ์วิเคราะห์อาการป่วยเบื้องต้นด้วยภาษาธรรมชาติ (NLP) แม่นยำ 95% ลดภาระแพทย์",
+                owner: "รศ.ดร. วรพล นวัตกรรม",
+                category: "Technology",
+                status: "ใช้งานจริงในโรงพยาบาล",
+                image: "https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&q=80&w=300&h=200",
+                email: "vorapol.n@psru.ac.th"
+            }
+        ];
+
+        // ข้อมูลสถิติ
+        const statsData = [
+            { label: "ผู้เชี่ยวชาญ", value: "50+", icon: "users" },
+            { label: "โครงการสำเร็จ", value: "200+", icon: "check-circle" },
+            { label: "องค์กรพันธมิตร", value: "80+", icon: "briefcase" },
+            { label: "สิทธิบัตร", value: "35+", icon: "award" }
+        ];
+
+        // ข้อมูล Case Studies
+        const caseStudiesData = [
+            {
+                id: 1,
+                title: "ระบบ IoT เพื่อการเกษตรอัจฉริยะ",
+                client: "สหกรณ์เกษตรกรจังหวัดพิษณุโลก",
+                description: "พัฒนาระบบเซนเซอร์วัดความชื้น อุณหภูมิ และธาตุอาหารในดินแบบเรียลไทม์ ช่วยเพิ่มผลผลิตข้าว 30%",
+                result: "เพิ่มผลผลิต 30%, ลดน้ำ 40%, ประหยัดปุ๋ย 25%",
+                duration: "6 เดือน",
+                image: "https://images.unsplash.com/photo-1625246333195-78d9c38ad449?auto=format&fit=crop&q=80&w=400&h=250"
+            },
+            {
+                id: 2,
+                title: "ออกแบบบรรจุภัณฑ์ OTOP ระดับ 5 ดาว",
+                client: "กลุ่มผู้ผลิตผ้าไหมไทย",
+                description: "ออกแบบบรรจุภัณฑ์ที่เป็นมิตรกับสิ่งแวดล้อม ผสมผสานเอกลักษณ์ไทย ได้รับรางวัล OTOP 5 ดาว",
+                result: "ยอดขายเพิ่ม 150%, ส่งออก 3 ประเทศ",
+                duration: "4 เดือน",
+                image: "https://images.unsplash.com/photo-1607082348824-0a96f2a4b9da?auto=format&fit=crop&q=80&w=400&h=250"
+            },
+            {
+                id: 3,
+                title: "ปรับปรุงกระบวนการผลิตโรงงานอาหาร",
+                client: "บริษัทผู้ผลิตอาหารแปรรูป",
+                description: "วิเคราะห์และปรับปรุงไลน์การผลิตด้วย Lean Manufacturing ลดของเสียและเพิ่มประสิทธิภาพ",
+                result: "ลดของเสีย 45%, เพิ่มกำลังการผลิต 35%",
+                duration: "8 เดือน",
+                image: "https://images.unsplash.com/photo-1581092160562-40aa08e78837?auto=format&fit=crop&q=80&w=400&h=250"
+            }
+        ];
+
+        // ข้อมูล FAQ
+        const faqData = [
+            {
+                question: "การให้คำปรึกษามีค่าใช้จ่ายอย่างไร?",
+                answer: "การให้คำปรึกษาเบื้องต้นและประเมินโครงการไม่มีค่าใช้จ่าย สำหรับโครงการที่ต้องการบริการเต็มรูปแบบ ทางคณะจะประเมินค่าใช้จ่ายตามขอบเขตงาน โดยมีราคาที่เป็นธรรมและแข่งขันได้"
+            },
+            {
+                question: "ระยะเวลาในการดำเนินโครงการใช้เวลานานเท่าไร?",
+                answer: "ขึ้นอยู่กับความซับซ้อนของโครงการ โดยทั่วไปโครงการเล็กใช้เวลา 2-4 เดือน โครงการขนาดกลางใช้เวลา 4-8 เดือน และโครงการใหญ่อาจใช้เวลา 8-12 เดือนหรือมากกว่า"
+            },
+            {
+                question: "สามารถขอรับการสนับสนุนงบประมาณจากภาครัฐได้หรือไม่?",
+                answer: "ได้ครับ ทางศูนย์ฯ สามารถช่วยประสานงานและยื่นขอทุนสนับสนุนจากหน่วยงานต่างๆ เช่น สำนักงานพัฒนาวิทยาศาสตร์และเทคโนโลยีแห่งชาติ (สวทช.) กระทรวงอุดมศึกษา ฯลฯ"
+            },
+            {
+                question: "มีการติดตามผลหลังส่งมอบโครงการหรือไม่?",
+                answer: "มีครับ ทางทีมงานจะมีการติดตามผลและให้การสนับสนุนหลังส่งมอบโครงการเป็นเวลา 3-6 เดือน เพื่อให้มั่นใจว่าระบบทำงานได้อย่างมีประสิทธิภาพ"
+            },
+            {
+                question: "สามารถขอดูตัวอย่างผลงานหรือ Portfolio ได้หรือไม่?",
+                answer: "ได้ครับ ท่านสามารถขอดูตัวอย่างผลงานที่ผ่านมาได้ โดยติดต่อผ่านช่องทางที่ระบุไว้ ทางทีมงานจะนำเสนอ Case Studies ที่เกี่ยวข้องกับความต้องการของท่าน"
+            }
+        ];
+
+        // ข้อมูลบริการแบบใหม่ - ขยายรายละเอียด
+        const servicesData = [
+            {
+                id: 1,
+                title: "ศูนย์ให้คำปรึกษาด้านนวัตกรรม",
+                subtitle: "Innovation Consulting Center",
+                description: "ศูนย์กลางการให้คำปรึกษาด้านนวัตกรรมครบวงจร ตั้งแต่การคิดค้น ออกแบบ วิเคราะห์ ไปจนถึงการถ่ายทอดเทคโนโลยี",
+                icon: "lightbulb",
+                color: "bg-gradient-to-br from-purple-600 to-purple-800",
+                services: [
+                    {
+                        name: "คิดค้นนวัตกรรม",
+                        description: "ระดมความคิด วิเคราะห์โจทย์ และพัฒนาแนวคิดนวัตกรรมใหม่",
+                        icon: "sparkles",
+                        details: [
+                            "Workshop Design Thinking",
+                            "การวิเคราะห์ความต้องการตลาด",
+                            "การพัฒนาแนวคิดผลิตภัณฑ์ใหม่",
+                            "การประเมินศักยภาพทางการตลาด"
+                        ]
+                    },
+                    {
+                        name: "ให้คำปรึกษา",
+                        description: "คำแนะนำจากผู้เชี่ยวชาญด้านเทคโนโลยีและนวัตกรรม",
+                        icon: "users",
+                        details: [
+                            "ให้คำปรึกษาเชิงเทคนิค",
+                            "วางแผนกลยุทธ์นวัตกรรม",
+                            "แก้ไขปัญหาทางเทคนิค",
+                            "ถ่ายทอดความรู้และเทคโนโลยี"
+                        ]
+                    },
+                    {
+                        name: "ออกแบบและพัฒนา",
+                        description: "ออกแบบผลิตภัณฑ์ ระบบ และกระบวนการให้ตอบโจทย์",
+                        icon: "pen-tool",
+                        details: [
+                            "การออกแบบผลิตภัณฑ์และบรรจุภัณฑ์",
+                            "พัฒนา Prototype และทดสอบ",
+                            "ออกแบบระบบอัตโนมัติ",
+                            "UX/UI Design สำหรับ Digital Product"
+                        ]
+                    },
+                    {
+                        name: "วิเคราะห์และประเมิน",
+                        description: "วิเคราะห์ข้อมูล ประเมินผล และให้ข้อเสนอแนะเชิงลึก",
+                        icon: "bar-chart",
+                        details: [
+                            "วิเคราะห์ความเป็นไปได้ของโครงการ",
+                            "ประเมินผลกระทบทางเศรษฐกิจและสิ่งแวดล้อม",
+                            "วิเคราะห์ข้อมูลด้วย AI และ Machine Learning",
+                            "จัดทำรายงานและข้อเสนอแนะ"
+                        ]
+                    }
+                ],
+                process: [
+                    { step: 1, title: "ปรึกษาเบื้องต้น", desc: "รับฟังโจทย์และความต้องการ", duration: "1 วัน" },
+                    { step: 2, title: "ประเมินและวางแผน", desc: "วิเคราะห์และเสนอแผนงาน", duration: "3-7 วัน" },
+                    { step: 3, title: "ดำเนินโครงการ", desc: "พัฒนาและติดตามผล", duration: "ตามแผน" },
+                    { step: 4, title: "ส่งมอบและติดตาม", desc: "Transfer และ Support", duration: "3-6 เดือน" }
+                ],
+                contact: "ศูนย์ให้คำปรึกษาฯ (055-267004 ต่อ 200)",
+                email: "innovation.center@psru.ac.th"
+            },
+            {
+                id: 2,
+                title: "ศูนย์ทดสอบวัสดุวิศวกรรม",
+                subtitle: "Material Testing Center",
+                description: "บริการทดสอบความแข็งแรงวัสดุคอนกรีต เหล็ก และโพลิเมอร์ ตามมาตรฐาน ISO/ASTM",
+                icon: "microscope",
+                color: "bg-gradient-to-br from-blue-600 to-blue-800",
+                services: [
+                    {
+                        name: "ทดสอบวัสดุก่อสร้าง",
+                        description: "ทดสอบคอนกรีต ปูนซีเมนต์ อิฐบล็อก",
+                        icon: "home",
+                        details: [
+                            "ทดสอบกำลังอัด (Compression Test)",
+                            "ทดสอบกำลังดึง (Tensile Test)",
+                            "ทดสอบการดูดซับน้ำ",
+                            "วิเคราะห์องค์ประกอบทางเคมี"
+                        ]
+                    },
+                    {
+                        name: "ทดสอบโลหะและเหล็ก",
+                        description: "ทดสอบคุณสมบัติเชิงกลและโครงสร้าง",
+                        icon: "shield",
+                        details: [
+                            "Hardness Test (Rockwell, Brinell, Vickers)",
+                            "Impact Test (Charpy, Izod)",
+                            "Metallography Analysis",
+                            "Chemical Composition Analysis"
+                        ]
+                    },
+                    {
+                        name: "ทดสอบพลาสติกและโพลิเมอร์",
+                        description: "วิเคราะห์คุณสมบัติและการย่อยสลาย",
+                        icon: "package",
+                        details: [
+                            "Tensile Strength Test",
+                            "Biodegradability Test",
+                            "Thermal Analysis (DSC, TGA)",
+                            "FTIR Spectroscopy"
+                        ]
+                    }
+                ],
+                equipment: [
+                    "เครื่องทดสอบแรงอัด (Universal Testing Machine) 500 kN",
+                    "เครื่องทดสอบความแข็ง (Hardness Tester)",
+                    "กล้องจุลทรรศน์อิเล็กตรอน (SEM)",
+                    "เครื่อง FTIR Spectrometer"
+                ],
+                contact: "ห้องปฏิบัติการทดสอบวัสดุ (055-267004 ต่อ 210)",
+                email: "material.lab@psru.ac.th"
+            },
+            {
+                id: 3,
+                title: "บริการที่ปรึกษาโรงงานอุตสาหกรรม",
+                subtitle: "Industrial Consulting Service",
+                description: "ให้คำปรึกษาด้านการปรับปรุงไลน์การผลิต ลดของเสีย (Lean) และการประหยัดพลังงาน",
+                icon: "cog",
+                color: "bg-gradient-to-br from-orange-500 to-orange-700",
+                services: [
+                    {
+                        name: "Lean Manufacturing",
+                        description: "ปรับปรุงกระบวนการผลิตให้มีประสิทธิภาพสูงสุด",
+                        icon: "trending-up",
+                        details: [
+                            "5S Implementation",
+                            "Value Stream Mapping",
+                            "Kaizen และ Continuous Improvement",
+                            "ลดของเสีย (Waste Reduction)"
+                        ]
+                    },
+                    {
+                        name: "การจัดการพลังงาน",
+                        description: "ประหยัดพลังงานและลดต้นทุนการผลิต",
+                        icon: "zap",
+                        details: [
+                            "Energy Audit",
+                            "ติดตั้งระบบโซลาร์เซลล์",
+                            "ปรับปรุงระบบไฟฟ้าและปรับอากาศ",
+                            "มาตรฐาน ISO 50001"
+                        ]
+                    },
+                    {
+                        name: "ระบบอัตโนมัติ",
+                        description: "Automation และ Industry 4.0",
+                        icon: "cpu",
+                        details: [
+                            "ออกแบบระบบ PLC และ SCADA",
+                            "Robotics และ Automation",
+                            "IoT สำหรับโรงงาน",
+                            "Predictive Maintenance"
+                        ]
+                    }
+                ],
+                certification: [
+                    "ISO 9001 (Quality Management)",
+                    "ISO 14001 (Environmental)",
+                    "ISO 50001 (Energy Management)",
+                    "GMP (Good Manufacturing Practice)"
+                ],
+                contact: "ศูนย์ที่ปรึกษาอุตสาหกรรม (055-267004 ต่อ 220)",
+                email: "industrial.consult@psru.ac.th"
+            },
+            {
+                id: 4,
+                title: "อบรมและพัฒนาบุคลากร",
+                subtitle: "Training & Development",
+                description: "หลักสูตรอบรม Upskill/Reskill ด้านเทคโนโลยีอุตสาหกรรม สำหรับบุคลากรภาครัฐและเอกชน",
+                icon: "graduation-cap",
+                color: "bg-gradient-to-br from-green-600 to-green-800",
+                services: [
+                    {
+                        name: "หลักสูตรระยะสั้น",
+                        description: "อบรมเชิงปฏิบัติการ 1-5 วัน",
+                        icon: "clock",
+                        details: [
+                            "PLC Programming",
+                            "AutoCAD / SolidWorks",
+                            "Python for Data Science",
+                            "Digital Marketing for Engineers"
+                        ]
+                    },
+                    {
+                        name: "หลักสูตรระยะยาว",
+                        description: "พัฒนาทักษะเชิงลึก 1-3 เดือน",
+                        icon: "book-open",
+                        details: [
+                            "Industrial IoT Developer",
+                            "AI & Machine Learning Engineer",
+                            "Professional Engineer Preparation",
+                            "Six Sigma Green Belt"
+                        ]
+                    },
+                    {
+                        name: "In-house Training",
+                        description: "อบรมภายในองค์กร ตามความต้องการ",
+                        icon: "users",
+                        details: [
+                            "ออกแบบหลักสูตรเฉพาะองค์กร",
+                            "วิทยากรผู้เชี่ยวชาญ",
+                            "อบรม ณ สถานที่ของท่าน",
+                            "วุฒิบัตรรับรองจากมหาวิทยาลัย"
+                        ]
+                    }
+                ],
+                upcomingCourses: [
+                    { name: "PLC Programming", date: "15-17 ก.พ. 2026", seats: "12/20" },
+                    { name: "AI for Industry", date: "1-5 มี.ค. 2026", seats: "8/15" },
+                    { name: "Lean Six Sigma", date: "10-14 มี.ค. 2026", seats: "15/25" }
+                ],
+                contact: "งานบริการวิชาการ (055-267004 ต่อ 230)",
+                email: "training@psru.ac.th"
+            }
+        ];
+
+        const categories = ["All", "Technology", "Environment", "Agriculture", "Design"];
+
+        // State
+        let state = {
+            activeTab: "experts",
+            searchTerm: "",
+            selectedCategory: "All",
+            selectedExpert: null,
+            selectedService: null,
+            showConsultForm: false,
+            consultFormData: {
+                name: "",
+                organization: "",
+                email: "",
+                phone: "",
+                service: "",
+                message: ""
+            }
+        };
+
+        // Helper functions
+        function filterExperts() {
+            return expertsData.filter(expert => {
+                const matchesSearch = 
+                    expert.name.toLowerCase().includes(state.searchTerm.toLowerCase()) ||
+                    expert.expertise.some(e => e.toLowerCase().includes(state.searchTerm.toLowerCase())) ||
+                    expert.department.toLowerCase().includes(state.searchTerm.toLowerCase());
+                
+                const matchesCategory = state.selectedCategory === "All" || expert.category === state.selectedCategory;
+                
+                return matchesSearch && matchesCategory;
+            });
+        }
+
+        function render() {
+            const app = document.getElementById('app');
+            const filteredExperts = filterExperts();
+            
+            app.innerHTML = `
+                <div class="min-h-screen flex flex-col">
+                    <!-- Header -->
+                    <header class="bg-gradient-to-r from-red-900 via-red-800 to-orange-700 text-white shadow-xl sticky top-0 z-40">
+                        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+                            <div class="flex items-center justify-between">
+                                <button onclick="setActiveTab('experts')" class="flex items-center gap-3 hover:opacity-80 transition">
+                                    <i data-lucide="graduation-cap" class="w-10 h-10"></i>
+                                    <div class="text-left">
+                                        <h1 class="text-2xl font-bold">Faculty of Engineering and Industrial Technology</h1>
+                                        <p class="text-sm text-red-100">Pibulsongkram Rajabhat University</p>
+                                    </div>
+                                </button>
+                                
+                                <button onclick="toggleConsultForm()" class="hidden md:flex items-center gap-2 bg-white text-red-900 px-6 py-3 rounded-lg font-semibold hover:bg-red-50 transition shadow-lg">
+                                    <i data-lucide="phone-call" class="w-5 h-5"></i>
+                                    ขอคำปรึกษานวัตกรรม
+                                </button>
+                            </div>
+                            
+                            <!-- Navigation Tabs -->
+                            <nav class="mt-6 flex gap-2 overflow-x-auto pb-2">
+                                <button onclick="setActiveTab('experts')" class="px-4 py-2 rounded-md text-sm font-semibold transition-all flex items-center gap-2 whitespace-nowrap ${state.activeTab === 'experts' ? 'bg-white text-red-900 shadow-sm' : 'text-red-200 hover:text-white'}">
+                                    <i data-lucide="users" class="w-4 h-4"></i>
+                                    ผู้เชี่ยวชาญ
+                                </button>
+                                <button onclick="setActiveTab('innovations')" class="px-4 py-2 rounded-md text-sm font-semibold transition-all flex items-center gap-2 whitespace-nowrap ${state.activeTab === 'innovations' ? 'bg-white text-red-900 shadow-sm' : 'text-red-200 hover:text-white'}">
+                                    <i data-lucide="lightbulb" class="w-4 h-4"></i>
+                                    นวัตกรรม
+                                </button>
+                                <button onclick="setActiveTab('services')" class="px-4 py-2 rounded-md text-sm font-semibold transition-all flex items-center gap-2 whitespace-nowrap ${state.activeTab === 'services' ? 'bg-white text-red-900 shadow-sm' : 'text-red-200 hover:text-white'}">
+                                    <i data-lucide="briefcase" class="w-4 h-4"></i>
+                                    บริการวิชาการ
+                                </button>
+                                <button onclick="setActiveTab('casestudies')" class="px-4 py-2 rounded-md text-sm font-semibold transition-all flex items-center gap-2 whitespace-nowrap ${state.activeTab === 'casestudies' ? 'bg-white text-red-900 shadow-sm' : 'text-red-200 hover:text-white'}">
+                                    <i data-lucide="file-check" class="w-4 h-4"></i>
+                                    ผลงาน
+                                </button>
+                                <button onclick="setActiveTab('faq')" class="px-4 py-2 rounded-md text-sm font-semibold transition-all flex items-center gap-2 whitespace-nowrap ${state.activeTab === 'faq' ? 'bg-white text-red-900 shadow-sm' : 'text-red-200 hover:text-white'}">
+                                    <i data-lucide="help-circle" class="w-4 h-4"></i>
+                                    FAQ
+                                </button>
+                            </nav>
+                        </div>
+                    </header>
+
+                    <!-- Content Area -->
+                    <main class="flex-1">
+                        ${state.activeTab === 'experts' ? renderExpertsTab(filteredExperts) : ''}
+                        ${state.activeTab === 'innovations' ? renderInnovationsTab() : ''}
+                        ${state.activeTab === 'services' ? renderServicesTab() : ''}
+                        ${state.activeTab === 'casestudies' ? renderCaseStudiesTab() : ''}
+                        ${state.activeTab === 'faq' ? renderFAQTab() : ''}
+                    </main>
+
+                    <!-- Footer -->
+                    ${renderFooter()}
+
+                    <!-- Modals -->
+                    ${state.selectedExpert ? renderExpertModal() : ''}
+                    ${state.selectedService ? renderServiceModal() : ''}
+                    ${state.showConsultForm ? renderConsultForm() : ''}
+
+                    <!-- Floating Action Button (Mobile) -->
+                    <button onclick="toggleConsultForm()" class="md:hidden fixed bottom-6 right-6 w-16 h-16 bg-gradient-to-r from-red-600 to-orange-600 text-white rounded-full shadow-2xl flex items-center justify-center z-50 hover:scale-110 transition-transform">
+                        <i data-lucide="phone-call" class="w-7 h-7"></i>
+                    </button>
+                </div>
+            `;
+
+            lucide.createIcons();
+        }
+
+        function renderExpertsTab(filteredExperts) {
+            return `
+                <!-- Hero Section -->
+                <div class="bg-gradient-to-b from-red-50 to-white py-16">
+                    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+                        <h2 class="text-4xl font-bold gradient-text mb-4">ฐานข้อมูลผู้เชี่ยวชาญ</h2>
+                        <p class="text-neutral-600 text-xl mb-2">คณะวิศวกรรมศาสตร์และเทคโนโลยีอุตสาหกรรม มหาวิทยาลัยราชภัฏพิบูลสงคราม</p>
+                        <p class="text-neutral-500">ทีมผู้เชี่ยวชาญพร้อมให้คำปรึกษาและสนับสนุนโครงการของคุณ</p>
+                        
+                        <!-- Search Bar -->
+                        <div class="mt-10 max-w-2xl mx-auto relative">
+                            <i data-lucide="search" class="w-5 h-5 text-neutral-400 absolute left-4 top-1/2 transform -translate-y-1/2"></i>
+                            <input 
+                                type="text" 
+                                placeholder="ค้นหาชื่อ สาขา หรือความเชี่ยวชาญ..."
+                                value="${state.searchTerm}"
+                                oninput="updateSearch(this.value)"
+                                class="w-full pl-12 pr-4 py-4 border-2 border-neutral-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-red-500 focus:border-transparent text-neutral-800 shadow-lg"
+                            />
+                        </div>
+                        
+                        <!-- Category Filter -->
+                        <div class="mt-8 flex justify-center gap-3 flex-wrap">
+                            ${categories.map(cat => `
+                                <button 
+                                    onclick="updateCategory('${cat}')"
+                                    class="px-5 py-2.5 rounded-lg text-sm font-semibold transition-all duration-200 border-2 ${
+                                        state.selectedCategory === cat 
+                                            ? 'bg-red-900 border-red-900 text-white shadow-lg transform scale-105' 
+                                            : 'bg-white border-neutral-300 text-neutral-600 hover:bg-red-50 hover:text-red-800 hover:border-red-300 hover:scale-105'
+                                    }"
+                                >
+                                    ${cat === "All" ? "ทั้งหมด" : cat}
+                                </button>
+                            `).join('')}
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Stats Section -->
+                <div class="bg-white py-12 border-y border-neutral-200">
+                    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                        <div class="grid grid-cols-2 md:grid-cols-4 gap-8">
+                            ${statsData.map(stat => `
+                                <div class="text-center">
+                                    <div class="inline-flex items-center justify-center w-16 h-16 bg-red-100 rounded-full mb-4">
+                                        <i data-lucide="${stat.icon}" class="w-8 h-8 text-red-600"></i>
+                                    </div>
+                                    <div class="text-4xl font-bold text-red-900 mb-2">${stat.value}</div>
+                                    <div class="text-neutral-600 font-medium">${stat.label}</div>
+                                </div>
+                            `).join('')}
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Experts Grid -->
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+                    <div class="flex items-center justify-between mb-10">
+                        <h3 class="text-3xl font-bold text-neutral-800">
+                            รายชื่อผู้เชี่ยวชาญ <span class="text-red-600">(${filteredExperts.length})</span>
+                        </h3>
+                        <button onclick="toggleConsultForm()" class="hidden md:flex items-center gap-2 text-red-600 hover:text-red-700 font-semibold">
+                            <i data-lucide="user-plus" class="w-5 h-5"></i>
+                            ขอคำปรึกษานวัตกรรม
+                        </button>
+                    </div>
+                    
+                    ${filteredExperts.length > 0 ? `
+                        <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                            ${filteredExperts.map(expert => `
+                                <div onclick="selectExpert(${expert.id})" class="group bg-white rounded-2xl shadow-md hover:shadow-2xl border-2 border-neutral-100 hover:border-red-300 overflow-hidden transition-all duration-300 cursor-pointer flex flex-col h-full transform hover:-translate-y-2">
+                                    <div class="p-6 flex-1 flex flex-col">
+                                        <div class="flex items-start gap-4 mb-4">
+                                            <img src="${expert.image}" alt="${expert.name}" class="w-20 h-20 rounded-full object-cover border-4 border-red-100 group-hover:border-red-300 transition" />
+                                            <div class="flex-1 min-w-0">
+                                                <h4 class="font-bold text-xl text-neutral-800 mb-1 group-hover:text-red-900 transition line-clamp-2">
+                                                    ${expert.name}
+                                                </h4>
+                                                <p class="text-sm text-neutral-600 mb-1 font-medium">${expert.position}</p>
+                                                <p class="text-xs text-neutral-500">${expert.department}</p>
+                                            </div>
+                                        </div>
+                                        
+                                        <!-- Availability Badge -->
+                                        <div class="mb-4">
+                                            <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold ${
+                                                expert.availability === 'เปิดรับคำปรึกษา' 
+                                                    ? 'bg-green-100 text-green-700' 
+                                                    : 'bg-yellow-100 text-yellow-700'
+                                            }">
+                                                <span class="w-2 h-2 rounded-full ${
+                                                    expert.availability === 'เปิดรับคำปรึกษา' 
+                                                        ? 'bg-green-500' 
+                                                        : 'bg-yellow-500'
+                                                } animate-pulse"></span>
+                                                ${expert.availability}
+                                            </span>
+                                        </div>
+                                        
+                                        <div class="flex-1 flex flex-wrap gap-2 mb-4">
+                                            ${expert.expertise.slice(0, 3).map(tag => `
+                                                <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-medium bg-red-50 text-red-700 border border-red-200">
+                                                    ${tag}
+                                                </span>
+                                            `).join('')}
+                                        </div>
+                                        
+                                        <div class="text-right pt-4 border-t border-neutral-100">
+                                            <span class="text-sm text-red-700 font-bold group-hover:underline inline-flex items-center gap-2">
+                                                ดูรายละเอียดเพิ่มเติม
+                                                <i data-lucide="arrow-right" class="w-4 h-4 group-hover:translate-x-1 transition"></i>
+                                            </span>
+                                        </div>
+                                    </div>
+                                </div>
+                            `).join('')}
+                        </div>
+                    ` : `
+                        <div class="text-center py-20 bg-white rounded-2xl border-2 border-dashed border-neutral-300">
+                            <i data-lucide="search-x" class="w-20 h-20 text-neutral-300 mx-auto mb-6"></i>
+                            <h3 class="text-2xl font-bold text-neutral-600 mb-3">ไม่พบข้อมูลผู้เชี่ยวชาญ</h3>
+                            <p class="text-neutral-500 mb-6">กรุณาลองค้นหาด้วยคำสำคัญอื่น</p>
+                            <button onclick="resetSearch()" class="px-6 py-3 bg-red-600 text-white rounded-lg font-semibold hover:bg-red-700 transition">
+                                รีเซ็ตการค้นหา
+                            </button>
+                        </div>
+                    `}
+                </div>
+            `;
+        }
+
+        function renderInnovationsTab() {
+            const featured = innovationsData[0];
+            return `
+                <div class="bg-gradient-to-b from-orange-50 to-white py-16">
+                    <!-- Featured Innovation -->
+                    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-20">
+                        <h2 class="text-4xl font-bold gradient-text mb-12 text-center">นวัตกรรมแนะนำ</h2>
+                        <div class="bg-gradient-to-r from-orange-500 to-red-600 rounded-3xl shadow-2xl overflow-hidden">
+                            <div class="grid md:grid-cols-2 gap-0">
+                                <div class="relative h-96 md:h-auto">
+                                    <img src="${featured.image}" alt="${featured.title}" class="w-full h-full object-cover" />
+                                    <div class="absolute top-6 left-6 bg-white text-orange-600 px-4 py-2 rounded-full text-sm font-bold shadow-lg animate-pulse">
+                                        🌟 FEATURED
+                                    </div>
+                                </div>
+                                <div class="p-10 lg:p-14 text-white flex flex-col justify-center">
+                                    <div class="inline-block bg-white/20 backdrop-blur-sm px-4 py-2 rounded-full text-sm font-semibold mb-6 w-fit">
+                                        ${featured.category}
+                                    </div>
+                                    <h3 class="text-4xl font-bold mb-6">${featured.title}</h3>
+                                    <p class="text-orange-50 text-lg leading-relaxed mb-8">${featured.description}</p>
+                                    <div class="flex gap-4">
+                                        <button onclick="window.location.href='mailto:${featured.email}'" class="flex-1 bg-white text-orange-600 px-6 py-4 rounded-xl font-bold hover:bg-orange-50 transition flex items-center justify-center gap-2 shadow-lg">
+                                            <i data-lucide="mail" class="w-5 h-5"></i>
+                                            ติดต่อเจ้าของผลงาน
+                                        </button>
+                                        <button class="px-6 py-4 border-2 border-white text-white rounded-xl font-bold hover:bg-white/10 transition">
+                                            <i data-lucide="share-2" class="w-5 h-5"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- All Innovations -->
+                    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                        <h3 class="text-3xl font-bold text-neutral-800 mb-10">คลังนวัตกรรมและงานวิจัย</h3>
+                        <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-10">
+                            ${innovationsData.map(item => `
+                                <div class="bg-white rounded-2xl shadow-lg overflow-hidden hover:shadow-2xl transition-all duration-300 transform hover:-translate-y-2">
+                                    <div class="relative group">
+                                        <img src="${item.image}" alt="${item.title}" class="w-full h-56 object-cover group-hover:scale-110 transition-transform duration-500" />
+                                        <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity"></div>
+                                        <span class="absolute top-4 right-4 bg-white/95 backdrop-blur-sm px-4 py-2 rounded-full text-xs font-bold text-neutral-700 shadow-lg">
+                                            ${item.category}
+                                        </span>
+                                    </div>
+                                    <div class="p-6">
+                                        <h4 class="font-bold text-xl text-neutral-800 mb-3 line-clamp-2 hover:text-red-600 transition">${item.title}</h4>
+                                        <p class="text-sm text-neutral-600 mb-4 line-clamp-3">${item.description}</p>
+                                        <div class="flex items-center gap-3 mb-4 pb-4 border-b border-neutral-100">
+                                            <div class="w-10 h-10 bg-red-100 rounded-full flex items-center justify-center flex-shrink-0">
+                                                <i data-lucide="user" class="w-5 h-5 text-red-600"></i>
+                                            </div>
+                                            <div class="min-w-0">
+                                                <p class="text-xs text-neutral-500">ผู้พัฒนา</p>
+                                                <p class="font-semibold text-sm text-neutral-800 truncate">${item.owner}</p>
+                                            </div>
+                                        </div>
+                                        <div class="flex items-center justify-between">
+                                            <div class="flex items-center gap-2 text-xs">
+                                                <div class="w-2 h-2 rounded-full bg-green-500 animate-pulse"></div>
+                                                <span class="text-green-700 font-semibold">${item.status}</span>
+                                            </div>
+                                            <button onclick="window.location.href='mailto:${item.email}'" class="text-red-600 hover:text-red-700 font-semibold text-sm flex items-center gap-1">
+                                                ติดต่อ
+                                                <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                            `).join('')}
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function renderServicesTab() {
+            return `
+                <div class="bg-gradient-to-b from-blue-50 via-white to-neutral-50 py-16">
+                    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                        <!-- Hero Section -->
+                        <div class="text-center mb-16">
+                            <h2 class="text-5xl font-bold gradient-text mb-6">บริการวิชาการครบวงจร</h2>
+                            <p class="text-neutral-600 text-xl max-w-3xl mx-auto leading-relaxed">
+                                เราพร้อมสนับสนุนภาคอุตสาหกรรมและสังคม ด้วยองค์ความรู้ เครื่องมือที่ทันสมัย <br/>และทีมงานผู้เชี่ยวชาญที่มีประสบการณ์
+                            </p>
+                        </div>
+
+                        <!-- Services Grid -->
+                        <div class="grid md:grid-cols-2 gap-8 mb-16">
+                            ${servicesData.map(service => `
+                                <div class="bg-white rounded-2xl shadow-lg overflow-hidden hover:shadow-2xl transition-all duration-300 border-2 border-transparent hover:border-red-200">
+                                    <div class="${service.color} p-8 text-white relative overflow-hidden">
+                                        <div class="absolute top-0 right-0 w-32 h-32 bg-white/10 rounded-full -mr-16 -mt-16"></div>
+                                        <div class="absolute bottom-0 left-0 w-24 h-24 bg-white/10 rounded-full -ml-12 -mb-12"></div>
+                                        <div class="relative z-10">
+                                            <div class="w-16 h-16 bg-white/20 backdrop-blur-sm rounded-xl flex items-center justify-center mb-6 shadow-lg">
+                                                <i data-lucide="${service.icon}" class="w-9 h-9"></i>
+                                            </div>
+                                            <h3 class="text-2xl font-bold mb-2">${service.title}</h3>
+                                            <p class="text-sm opacity-90 font-medium">${service.subtitle}</p>
+                                        </div>
+                                    </div>
+                                    <div class="p-8">
+                                        <p class="text-neutral-700 mb-6 leading-relaxed text-lg">${service.description}</p>
+                                        
+                                        ${service.services ? `
+                                            <div class="space-y-3 mb-6">
+                                                ${service.services.slice(0, 3).map(s => `
+                                                    <div class="flex items-start gap-3 group">
+                                                        <div class="w-8 h-8 bg-gradient-to-br ${service.color} rounded-lg flex items-center justify-center flex-shrink-0 group-hover:scale-110 transition">
+                                                            <i data-lucide="${s.icon}" class="w-4 h-4 text-white"></i>
+                                                        </div>
+                                                        <div>
+                                                            <h5 class="font-bold text-neutral-800 mb-1">${s.name}</h5>
+                                                            <p class="text-sm text-neutral-600">${s.description}</p>
+                                                        </div>
+                                                    </div>
+                                                `).join('')}
+                                            </div>
+                                        ` : ''}
+                                        
+                                        <div class="border-t border-neutral-200 pt-6 space-y-4">
+                                            <div class="flex items-start gap-3">
+                                                <i data-lucide="phone" class="w-5 h-5 text-red-600 flex-shrink-0 mt-0.5"></i>
+                                                <div>
+                                                    <p class="text-xs text-neutral-500 mb-1">ติดต่อสอบถาม</p>
+                                                    <p class="text-sm font-semibold text-neutral-800">${service.contact}</p>
+                                                </div>
+                                            </div>
+                                            <div class="flex items-start gap-3">
+                                                <i data-lucide="mail" class="w-5 h-5 text-red-600 flex-shrink-0 mt-0.5"></i>
+                                                <div>
+                                                    <p class="text-xs text-neutral-500 mb-1">อีเมล</p>
+                                                    <p class="text-sm font-semibold text-neutral-800">${service.email}</p>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        
+                                        <button onclick="selectService(${service.id})" class="w-full mt-6 bg-gradient-to-r ${service.color} text-white px-6 py-4 rounded-xl font-bold hover:shadow-xl transition-all flex items-center justify-center gap-2 transform hover:scale-105">
+                                            <i data-lucide="info" class="w-5 h-5"></i>
+                                            ดูรายละเอียดเพิ่มเติม
+                                        </button>
+                                    </div>
+                                </div>
+                            `).join('')}
+                        </div>
+
+                        <!-- CTA Section -->
+                        <div class="bg-gradient-to-r from-red-900 via-red-800 to-orange-700 rounded-3xl p-12 lg:p-16 text-white text-center shadow-2xl relative overflow-hidden">
+                            <div class="absolute top-0 right-0 w-64 h-64 bg-white/5 rounded-full -mr-32 -mt-32"></div>
+                            <div class="absolute bottom-0 left-0 w-48 h-48 bg-white/5 rounded-full -ml-24 -mb-24"></div>
+                            <div class="relative z-10">
+                                <i data-lucide="headphones" class="w-20 h-20 mx-auto mb-6 opacity-90"></i>
+                                <h3 class="text-4xl font-bold mb-4">ต้องการคำปรึกษาเฉพาะทาง?</h3>
+                                <p class="text-red-50 text-lg mb-10 max-w-3xl mx-auto leading-relaxed">
+                                    หากคุณมีโจทย์วิจัย ต้องการพัฒนานวัตกรรม หรือต้องการผู้เชี่ยวชาญเพื่อแก้ปัญหา<br/>
+                                    ในโรงงานอุตสาหกรรม สามารถติดต่อคณะฯ ได้โดยตรง
+                                </p>
+                                <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                                    <button onclick="toggleConsultForm()" class="bg-white text-red-900 px-8 py-4 rounded-xl font-bold text-lg hover:bg-red-50 transition inline-flex items-center justify-center gap-3 shadow-xl">
+                                        <i data-lucide="send" class="w-6 h-6"></i>
+                                        ส่งคำขอคำปรึกษา
+                                    </button>
+                                    <button onclick="window.location.href='tel:055-267004'" class="bg-transparent border-2 border-white text-white px-8 py-4 rounded-xl font-bold text-lg hover:bg-white/10 transition inline-flex items-center justify-center gap-3">
+                                        <i data-lucide="phone" class="w-6 h-6"></i>
+                                        โทร 055-267004
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function renderCaseStudiesTab() {
+            return `
+                <div class="bg-gradient-to-b from-purple-50 to-white py-16">
+                    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                        <div class="text-center mb-16">
+                            <h2 class="text-5xl font-bold gradient-text mb-6">ผลงานที่ผ่านมา</h2>
+                            <p class="text-neutral-600 text-xl max-w-3xl mx-auto">
+                                ตัวอย่างโครงการความร่วมมือที่ประสบความสำเร็จ พร้อมผลลัพธ์ที่เป็นรูปธรรม
+                            </p>
+                        </div>
+
+                        <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-10">
+                            ${caseStudiesData.map(study => `
+                                <div class="bg-white rounded-2xl shadow-lg overflow-hidden hover:shadow-2xl transition-all duration-300 transform hover:-translate-y-2">
+                                    <div class="relative group overflow-hidden">
+                                        <img src="${study.image}" alt="${study.title}" class="w-full h-56 object-cover group-hover:scale-110 transition-transform duration-500" />
+                                        <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/40 to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end p-6">
+                                            <p class="text-white text-sm font-semibold">คลิกเพื่ออ่านเพิ่มเติม</p>
+                                        </div>
+                                    </div>
+                                    <div class="p-8">
+                                        <div class="flex items-center gap-2 mb-4">
+                                            <div class="w-2 h-2 rounded-full bg-green-500"></div>
+                                            <span class="text-xs font-bold text-green-700 uppercase tracking-wider">โครงการสำเร็จ</span>
+                                        </div>
+                                        <h3 class="text-xl font-bold text-neutral-800 mb-3 line-clamp-2">${study.title}</h3>
+                                        <div class="flex items-center gap-2 mb-4 text-sm text-neutral-600">
+                                            <i data-lucide="building" class="w-4 h-4"></i>
+                                            <span>${study.client}</span>
+                                        </div>
+                                        <p class="text-neutral-700 mb-4 line-clamp-3">${study.description}</p>
+                                        
+                                        <div class="bg-gradient-to-r from-green-50 to-blue-50 rounded-xl p-4 mb-4">
+                                            <div class="flex items-start gap-2">
+                                                <i data-lucide="trending-up" class="w-5 h-5 text-green-600 flex-shrink-0 mt-0.5"></i>
+                                                <div>
+                                                    <p class="text-xs text-neutral-600 mb-1 font-semibold">ผลลัพธ์</p>
+                                                    <p class="text-sm font-bold text-neutral-800">${study.result}</p>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        
+                                        <div class="flex items-center justify-between text-sm">
+                                            <div class="flex items-center gap-2 text-neutral-600">
+                                                <i data-lucide="clock" class="w-4 h-4"></i>
+                                                <span>ระยะเวลา: ${study.duration}</span>
+                                            </div>
+                                            <button class="text-red-600 hover:text-red-700 font-bold flex items-center gap-1">
+                                                อ่านต่อ
+                                                <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                            `).join('')}
+                        </div>
+
+                        <!-- CTA -->
+                        <div class="mt-20 text-center">
+                            <h3 class="text-3xl font-bold text-neutral-800 mb-4">สนใจทำโครงการกับเรา?</h3>
+                            <p class="text-neutral-600 mb-8 text-lg">เริ่มต้นสร้างความสำเร็จร่วมกับทีมผู้เชี่ยวชาญของเรา</p>
+                            <button onclick="toggleConsultForm()" class="bg-gradient-to-r from-red-600 to-orange-600 text-white px-10 py-4 rounded-xl font-bold text-lg hover:shadow-xl transition-all inline-flex items-center gap-3 transform hover:scale-105">
+                                <i data-lucide="rocket" class="w-6 h-6"></i>
+                                เริ่มโครงการของคุณ
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function renderFAQTab() {
+            return `
+                <div class="bg-gradient-to-b from-indigo-50 to-white py-16">
+                    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+                        <div class="text-center mb-16">
+                            <div class="inline-flex items-center justify-center w-20 h-20 bg-gradient-to-br from-indigo-600 to-purple-600 rounded-full mb-6">
+                                <i data-lucide="help-circle" class="w-10 h-10 text-white"></i>
+                            </div>
+                            <h2 class="text-5xl font-bold gradient-text mb-6">คำถามที่พบบ่อย</h2>
+                            <p class="text-neutral-600 text-xl">
+                                คำตอบสำหรับคำถามที่ผู้ใช้บริการสอบถามบ่อยที่สุด
+                            </p>
+                        </div>
+
+                        <div class="space-y-6">
+                            ${faqData.map((faq, index) => `
+                                <div class="bg-white rounded-2xl shadow-md hover:shadow-xl transition-all duration-300 overflow-hidden border-2 border-neutral-100">
+                                    <button onclick="toggleFAQ(${index})" class="w-full p-8 text-left flex items-start justify-between gap-4 hover:bg-neutral-50 transition">
+                                        <div class="flex items-start gap-4 flex-1">
+                                            <div class="w-10 h-10 bg-gradient-to-br from-red-600 to-orange-600 rounded-xl flex items-center justify-center flex-shrink-0 text-white font-bold">
+                                                Q
+                                            </div>
+                                            <div class="flex-1">
+                                                <h3 class="text-lg font-bold text-neutral-800 mb-2">${faq.question}</h3>
+                                                <div id="faq-${index}" class="hidden">
+                                                    <div class="mt-4 pl-14">
+                                                        <div class="bg-gradient-to-r from-green-50 to-blue-50 rounded-xl p-6">
+                                                            <div class="flex items-start gap-3">
+                                                                <div class="w-8 h-8 bg-green-600 rounded-lg flex items-center justify-center flex-shrink-0 text-white font-bold text-sm">
+                                                                    A
+                                                                </div>
+                                                                <p class="text-neutral-700 leading-relaxed flex-1">${faq.answer}</p>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <i data-lucide="chevron-down" class="w-6 h-6 text-neutral-400 flex-shrink-0 transition-transform duration-300" id="faq-icon-${index}"></i>
+                                    </button>
+                                </div>
+                            `).join('')}
+                        </div>
+
+                        <!-- Contact Card -->
+                        <div class="mt-16 bg-gradient-to-r from-blue-600 to-purple-600 rounded-3xl p-10 text-white text-center shadow-2xl">
+                            <i data-lucide="message-circle" class="w-16 h-16 mx-auto mb-6 opacity-90"></i>
+                            <h3 class="text-3xl font-bold mb-4">ยังมีคำถามอื่นๆ?</h3>
+                            <p class="text-blue-100 text-lg mb-8">
+                                ทีมงานของเราพร้อมให้คำตอบและคำแนะนำเพิ่มเติม
+                            </p>
+                            <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                                <button onclick="toggleConsultForm()" class="bg-white text-blue-600 px-8 py-4 rounded-xl font-bold hover:bg-blue-50 transition inline-flex items-center justify-center gap-2">
+                                    <i data-lucide="send" class="w-5 h-5"></i>
+                                    ส่งคำถาม
+                                </button>
+                                <button onclick="window.location.href='tel:055-267004'" class="bg-transparent border-2 border-white text-white px-8 py-4 rounded-xl font-bold hover:bg-white/10 transition inline-flex items-center justify-center gap-2">
+                                    <i data-lucide="phone" class="w-5 h-5"></i>
+                                    โทรสอบถาม
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function renderFooter() {
+            return `
+                <footer class="bg-neutral-900 text-neutral-300 mt-20">
+                    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+                        <div class="grid md:grid-cols-4 gap-12">
+                            <div class="md:col-span-2">
+                                <h3 class="text-white font-bold text-xl mb-4 flex items-center gap-3">
+                                    <i data-lucide="graduation-cap" class="w-8 h-8 text-red-500"></i>
+                                    Faculty of Engineering and Industrial Technology
+                                </h3>
+                                <p class="text-sm leading-relaxed mb-6">
+                                    คณะวิศวกรรมศาสตร์และเทคโนโลยีอุตสาหกรรม มหาวิทยาลัยราชภัฏพิบูลสงคราม 
+                                    มุ่งมั่นผลิตบัณฑิตนักปฏิบัติ สู่การพัฒนาท้องถิ่นและสากล
+                                </p>
+                                <div class="flex gap-4">
+                                    <a href="#" class="w-10 h-10 bg-neutral-800 hover:bg-red-600 rounded-lg flex items-center justify-center transition">
+                                        <i data-lucide="facebook" class="w-5 h-5"></i>
+                                    </a>
+                                    <a href="#" class="w-10 h-10 bg-neutral-800 hover:bg-red-600 rounded-lg flex items-center justify-center transition">
+                                        <i data-lucide="linkedin" class="w-5 h-5"></i>
+                                    </a>
+                                    <a href="#" class="w-10 h-10 bg-neutral-800 hover:bg-red-600 rounded-lg flex items-center justify-center transition">
+                                        <i data-lucide="youtube" class="w-5 h-5"></i>
+                                    </a>
+                                </div>
+                            </div>
+                            <div>
+                                <h4 class="text-white font-semibold mb-6 text-lg">ติดต่อเรา</h4>
+                                <div class="space-y-4 text-sm">
+                                    <div class="flex items-start gap-3">
+                                        <i data-lucide="map-pin" class="w-5 h-5 text-red-500 flex-shrink-0 mt-0.5"></i>
+                                        <span>156 หมู่ 5 ต.พลายชุมพล อ.เมือง จ.พิษณุโลก 65000</span>
+                                    </div>
+                                    <div class="flex items-center gap-3">
+                                        <i data-lucide="phone" class="w-5 h-5 text-red-500"></i>
+                                        <span>055-267004</span>
+                                    </div>
+                                    <div class="flex items-center gap-3">
+                                        <i data-lucide="mail" class="w-5 h-5 text-red-500"></i>
+                                        <span>industrial.technology@psru.ac.th</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div>
+                                <h4 class="text-white font-semibold mb-6 text-lg">เมนู</h4>
+                                <ul class="space-y-3 text-sm">
+                                    <li><button onclick="setActiveTab('experts')" class="hover:text-red-400 transition flex items-center gap-2">
+                                        <i data-lucide="chevron-right" class="w-4 h-4"></i>
+                                        ค้นหาผู้เชี่ยวชาญ
+                                    </button></li>
+                                    <li><button onclick="setActiveTab('innovations')" class="hover:text-red-400 transition flex items-center gap-2">
+                                        <i data-lucide="chevron-right" class="w-4 h-4"></i>
+                                        นวัตกรรมและงานวิจัย
+                                    </button></li>
+                                    <li><button onclick="setActiveTab('services')" class="hover:text-red-400 transition flex items-center gap-2">
+                                        <i data-lucide="chevron-right" class="w-4 h-4"></i>
+                                        บริการวิชาการ
+                                    </button></li>
+                                    <li><button onclick="setActiveTab('casestudies')" class="hover:text-red-400 transition flex items-center gap-2">
+                                        <i data-lucide="chevron-right" class="w-4 h-4"></i>
+                                        ผลงานที่ผ่านมา
+                                    </button></li>
+                                    <li><button onclick="setActiveTab('faq')" class="hover:text-red-400 transition flex items-center gap-2">
+                                        <i data-lucide="chevron-right" class="w-4 h-4"></i>
+                                        คำถามที่พบบ่อย
+                                    </button></li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="mt-12 pt-8 border-t border-neutral-800 text-center text-sm">
+                            <p>© 2026 Faculty of Engineering and Industrial Technology | Pibulsongkram Rajabhat University</p>
+                            <p class="mt-2 text-neutral-500">Made with ❤️ for Innovation and Excellence</p>
+                        </div>
+                    </div>
+                </footer>
+            `;
+        }
+
+        function renderExpertModal() {
+            const expert = expertsData.find(e => e.id === state.selectedExpert);
+            if (!expert) return '';
+
+            return `
+                <div class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/70 backdrop-blur-sm animate-fadeIn" onclick="closeModal(event)">
+                    <div class="bg-white rounded-3xl shadow-2xl max-w-4xl w-full max-h-[90vh] overflow-y-auto" onclick="event.stopPropagation()">
+                        <div class="sticky top-0 bg-gradient-to-r from-red-900 to-orange-700 text-white p-8 flex items-start justify-between z-10">
+                            <div class="flex items-start gap-6 flex-1">
+                                <img src="${expert.image}" alt="${expert.name}" class="w-24 h-24 rounded-full border-4 border-white/40 shadow-xl" />
+                                <div>
+                                    <h2 class="text-3xl font-bold mb-2">${expert.name}</h2>
+                                    <p class="text-red-100 mb-2 text-lg">${expert.position}</p>
+                                    <p class="text-red-200">${expert.department}</p>
+                                    <div class="mt-4">
+                                        <span class="inline-flex items-center gap-2 px-4 py-2 rounded-full text-sm font-semibold ${
+                                            expert.availability === 'เปิดรับคำปรึกษา' 
+                                                ? 'bg-green-500/20 text-green-100 border-2 border-green-400' 
+                                                : 'bg-yellow-500/20 text-yellow-100 border-2 border-yellow-400'
+                                        }">
+                                            <span class="w-2.5 h-2.5 rounded-full ${
+                                                expert.availability === 'เปิดรับคำปรึกษา' 
+                                                    ? 'bg-green-300' 
+                                                    : 'bg-yellow-300'
+                                            } animate-pulse"></span>
+                                            ${expert.availability}
+                                        </span>
+                                    </div>
+                                </div>
+                            </div>
+                            <button onclick="closeModal()" class="p-2 bg-black/20 hover:bg-black/40 text-white rounded-full transition">
+                                <i data-lucide="x" class="w-6 h-6"></i>
+                            </button>
+                        </div>
+
+                        <div class="p-10 space-y-8">
+                            <!-- Contact Info -->
+                            <div class="grid md:grid-cols-2 gap-6">
+                                <div class="flex items-center gap-4 p-4 bg-gradient-to-r from-red-50 to-orange-50 rounded-xl border-2 border-red-100">
+                                    <div class="w-12 h-12 bg-red-600 rounded-xl flex items-center justify-center">
+                                        <i data-lucide="mail" class="w-6 h-6 text-white"></i>
+                                    </div>
+                                    <div class="flex-1 min-w-0">
+                                        <p class="text-xs text-neutral-600 mb-1 font-semibold">อีเมล</p>
+                                        <a href="mailto:${expert.email}" class="text-sm font-bold text-neutral-800 hover:text-red-600 transition truncate block">${expert.email}</a>
+                                    </div>
+                                </div>
+                                <div class="flex items-center gap-4 p-4 bg-gradient-to-r from-blue-50 to-purple-50 rounded-xl border-2 border-blue-100">
+                                    <div class="w-12 h-12 bg-blue-600 rounded-xl flex items-center justify-center">
+                                        <i data-lucide="phone" class="w-6 h-6 text-white"></i>
+                                    </div>
+                                    <div>
+                                        <p class="text-xs text-neutral-600 mb-1 font-semibold">โทรศัพท์</p>
+                                        <a href="tel:${expert.phone.replace(/[^0-9]/g, '')}" class="text-sm font-bold text-neutral-800 hover:text-blue-600 transition">${expert.phone}</a>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Expertise -->
+                            <div>
+                                <h3 class="text-2xl font-bold text-neutral-800 mb-4 flex items-center gap-3">
+                                    <div class="w-10 h-10 bg-gradient-to-br from-purple-600 to-pink-600 rounded-xl flex items-center justify-center">
+                                        <i data-lucide="award" class="w-6 h-6 text-white"></i>
+                                    </div>
+                                    ความเชี่ยวชาญ
+                                </h3>
+                                <div class="flex flex-wrap gap-3">
+                                    ${expert.expertise.map(item => `
+                                        <span class="px-5 py-3 bg-gradient-to-r from-red-50 to-orange-50 text-red-700 rounded-xl text-sm font-bold border-2 border-red-100 hover:scale-105 transition">
+                                            ${item}
+                                        </span>
+                                    `).join('')}
+                                </div>
+                            </div>
+
+                            <!-- Education -->
+                            <div>
+                                <h3 class="text-2xl font-bold text-neutral-800 mb-4 flex items-center gap-3">
+                                    <div class="w-10 h-10 bg-gradient-to-br from-blue-600 to-cyan-600 rounded-xl flex items-center justify-center">
+                                        <i data-lucide="graduation-cap" class="w-6 h-6 text-white"></i>
+                                    </div>
+                                    การศึกษา
+                                </h3>
+                                <div class="bg-gradient-to-r from-blue-50 to-cyan-50 p-6 rounded-xl border-2 border-blue-100">
+                                    <p class="text-neutral-800 font-semibold text-lg">${expert.education}</p>
+                                </div>
+                            </div>
+
+                            <!-- Research -->
+                            <div>
+                                <h3 class="text-2xl font-bold text-neutral-800 mb-4 flex items-center gap-3">
+                                    <div class="w-10 h-10 bg-gradient-to-br from-green-600 to-teal-600 rounded-xl flex items-center justify-center">
+                                        <i data-lucide="book-open" class="w-6 h-6 text-white"></i>
+                                    </div>
+                                    ผลงานวิจัยเด่น
+                                </h3>
+                                <ul class="space-y-4">
+                                    ${expert.research.map(item => `
+                                        <li class="flex items-start gap-4 p-4 bg-gradient-to-r from-green-50 to-teal-50 rounded-xl border-2 border-green-100 hover:border-green-300 transition">
+                                            <i data-lucide="check-circle" class="w-6 h-6 text-green-600 flex-shrink-0 mt-0.5"></i>
+                                            <span class="text-neutral-800 font-medium">${item}</span>
+                                        </li>
+                                    `).join('')}
+                                </ul>
+                            </div>
+
+                            <!-- Consultation Fee -->
+                            <div class="bg-gradient-to-r from-amber-50 to-yellow-50 p-6 rounded-xl border-2 border-amber-200">
+                                <div class="flex items-center gap-3 mb-2">
+                                    <i data-lucide="dollar-sign" class="w-5 h-5 text-amber-600"></i>
+                                    <h4 class="font-bold text-neutral-800">ค่าบริการให้คำปรึกษา</h4>
+                                </div>
+                                <p class="text-neutral-700 font-semibold text-lg">${expert.consultationFee}</p>
+                            </div>
+
+                            <!-- Action Buttons -->
+                            <div class="flex gap-4">
+                                <button onclick="toggleConsultForm()" class="flex-1 bg-gradient-to-r from-red-600 to-orange-600 text-white py-4 px-6 rounded-xl font-bold hover:shadow-xl transition flex items-center justify-center gap-3 transform hover:scale-105">
+                                    <i data-lucide="send" class="w-5 h-5"></i>
+                                    ขอคำปรึกษานวัตกรรม
+                                </button>
+                                <button onclick="window.location.href='mailto:${expert.email}'" class="flex-1 bg-neutral-100 text-neutral-700 py-4 px-6 rounded-xl font-bold hover:bg-neutral-200 transition flex items-center justify-center gap-3">
+                                    <i data-lucide="mail" class="w-5 h-5"></i>
+                                    ส่งอีเมล
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function renderServiceModal() {
+            const service = servicesData.find(s => s.id === state.selectedService);
+            if (!service) return '';
+
+            return `
+                <div class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/70 backdrop-blur-sm" onclick="closeServiceModal(event)">
+                    <div class="bg-white rounded-3xl shadow-2xl max-w-5xl w-full max-h-[90vh] overflow-y-auto" onclick="event.stopPropagation()">
+                        <!-- Header -->
+                    <div class="${service.color} p-10 text-white relative overflow-hidden">
+                        <div class="absolute top-0 right-0 w-64 h-64 bg-white/10 rounded-full -mr-32 -mt-32"></div>
+                        <div class="absolute bottom-0 left-0 w-48 h-48 bg-white/10 rounded-full -ml-24 -mb-24"></div>
+                        <div class="relative z-10 flex items-start justify-between">
+                            <div class="flex-1">
+                                <div class="w-20 h-20 bg-white/20 backdrop-blur-sm rounded-2xl flex items-center justify-center mb-6 shadow-lg">
+                                    <i data-lucide="${service.icon}" class="w-11 h-11"></i>
+                                </div>
+                                <h2 class="text-4xl font-bold mb-3">${service.title}</h2>
+                                <p class="text-lg opacity-90 font-medium mb-4">${service.subtitle}</p>
+                                <p class="text-white/90 leading-relaxed">${service.description}</p>
+                            </div>
+                            <button onclick="closeServiceModal()" class="p-2 bg-black/20 hover:bg-black/40 rounded-full transition ml-4">
+                                <i data-lucide="x" class="w-6 h-6"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="p-10 space-y-10">
+                        <!-- Services Detail -->
+                        ${service.services ? `
+                            <div>
+                                <h3 class="text-3xl font-bold text-neutral-800 mb-8 flex items-center gap-3">
+                                    <div class="w-10 h-10 ${service.color} rounded-xl flex items-center justify-center">
+                                        <i data-lucide="layers" class="w-6 h-6 text-white"></i>
+                                    </div>
+                                    บริการของเรา
+                                </h3>
+                                <div class="grid md:grid-cols-2 gap-6">
+                                    ${service.services.map(s => `
+                                        <div class="bg-white border-2 border-neutral-200 rounded-2xl p-6 hover:border-red-300 hover:shadow-lg transition">
+                                            <div class="flex items-start gap-4 mb-4">
+                                                <div class="w-12 h-12 ${service.color} rounded-xl flex items-center justify-center flex-shrink-0">
+                                                    <i data-lucide="${s.icon}" class="w-6 h-6 text-white"></i>
+                                                </div>
+                                                <div>
+                                                    <h4 class="font-bold text-lg text-neutral-800 mb-2">${s.name}</h4>
+                                                    <p class="text-sm text-neutral-600 mb-4">${s.description}</p>
+                                                </div>
+                                            </div>
+                                            <ul class="space-y-2">
+                                                ${s.details.map(detail => `
+                                                    <li class="flex items-start gap-2 text-sm text-neutral-700">
+                                                        <i data-lucide="check" class="w-4 h-4 text-green-600 flex-shrink-0 mt-0.5"></i>
+                                                        <span>${detail}</span>
+                                                    </li>
+                                                `).join('')}
+                                            </ul>
+                                        </div>
+                                    `).join('')}
+                                </div>
+                            </div>
+                        ` : ''}
+
+                        <!-- Process (for Innovation Center) -->
+                        ${service.process ? `
+                            <div>
+                                <h3 class="text-3xl font-bold text-neutral-800 mb-8 flex items-center gap-3">
+                                    <div class="w-10 h-10 ${service.color} rounded-xl flex items-center justify-center">
+                                        <i data-lucide="git-branch" class="w-6 h-6 text-white"></i>
+                                    </div>
+                                    ขั้นตอนการให้บริการ
+                                </h3>
+                                <div class="grid md:grid-cols-4 gap-6">
+                                    ${service.process.map((step, index) => `
+                                        <div class="relative">
+                                            <div class="text-center">
+                                                <div class="w-16 h-16 ${service.color} rounded-2xl flex items-center justify-center mx-auto mb-4 text-white text-2xl font-bold shadow-lg">
+                                                    ${step.step}
+                                                </div>
+                                                <h4 class="font-bold text-neutral-800 mb-2">${step.title}</h4>
+                                                <p class="text-sm text-neutral-600 mb-2">${step.desc}</p>
+                                                <span class="inline-block px-3 py-1 bg-neutral-100 rounded-full text-xs font-semibold text-neutral-700">
+                                                    ${step.duration}
+                                                </span>
+                                            </div>
+                                            ${index < service.process.length - 1 ? `
+                                                <div class="hidden md:block absolute top-8 left-full w-full h-0.5 bg-gradient-to-r from-red-300 to-transparent"></div>
+                                            ` : ''}
+                                        </div>
+                                    `).join('')}
+                                </div>
+                            </div>
+                        ` : ''}
+
+                        <!-- Equipment (for Testing Center) -->
+                        ${service.equipment ? `
+                            <div>
+                                <h3 class="text-3xl font-bold text-neutral-800 mb-8 flex items-center gap-3">
+                                    <div class="w-10 h-10 ${service.color} rounded-xl flex items-center justify-center">
+                                        <i data-lucide="settings" class="w-6 h-6 text-white"></i>
+                                    </div>
+                                    เครื่องมือและอุปกรณ์
+                                </h3>
+                                <div class="grid md:grid-cols-2 gap-4">
+                                    ${service.equipment.map(item => `
+                                        <div class="flex items-center gap-4 p-4 bg-gradient-to-r from-blue-50 to-cyan-50 rounded-xl border-2 border-blue-100">
+                                            <i data-lucide="check-circle" class="w-6 h-6 text-blue-600 flex-shrink-0"></i>
+                                            <span class="text-neutral-800 font-medium">${item}</span>
+                                        </div>
+                                    `).join('')}
+                                </div>
+                            </div>
+                        ` : ''}
+
+                        <!-- Certification (for Industrial) -->
+                        ${service.certification ? `
+                            <div>
+                                <h3 class="text-3xl font-bold text-neutral-800 mb-8 flex items-center gap-3">
+                                    <div class="w-10 h-10 ${service.color} rounded-xl flex items-center justify-center">
+                                        <i data-lucide="shield-check" class="w-6 h-6 text-white"></i>
+                                    </div>
+                                    มาตรฐานที่รองรับ
+                                </h3>
+                                <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                                    ${service.certification.map(cert => `
+                                        <div class="p-4 bg-white border-2 border-green-200 rounded-xl text-center hover:shadow-lg transition">
+                                            <i data-lucide="award" class="w-8 h-8 text-green-600 mx-auto mb-2"></i>
+                                            <p class="text-sm font-bold text-neutral-800">${cert}</p>
+                                        </div>
+                                    `).join('')}
+                                </div>
+                            </div>
+                        ` : ''}
+
+                        <!-- Upcoming Courses (for Training) -->
+                        ${service.upcomingCourses ? `
+                            <div>
+                                <h3 class="text-3xl font-bold text-neutral-800 mb-8 flex items-center gap-3">
+                                    <div class="w-10 h-10 ${service.color} rounded-xl flex items-center justify-center">
+                                        <i data-lucide="calendar" class="w-6 h-6 text-white"></i>
+                                    </div>
+                                    หลักสูตรที่เปิดรับสมัคร
+                                </h3>
+                                <div class="space-y-4">
+                                    ${service.upcomingCourses.map(course => `
+                                        <div class="flex items-center justify-between p-6 bg-gradient-to-r from-green-50 to-blue-50 rounded-xl border-2 border-green-200 hover:border-green-400 transition">
+                                            <div class="flex items-center gap-4">
+                                                <div class="w-14 h-14 bg-green-600 rounded-xl flex items-center justify-center text-white">
+                                                    <i data-lucide="book-open" class="w-7 h-7"></i>
+                                                </div>
+                                                <div>
+                                                    <h4 class="font-bold text-lg text-neutral-800">${course.name}</h4>
+                                                    <p class="text-sm text-neutral-600">วันที่: ${course.date}</p>
+                                                </div>
+                                            </div>
+                                            <span class="px-4 py-2 bg-white rounded-lg text-sm font-bold text-neutral-700 border-2 border-neutral-200">
+                                                ${course.seats} ที่นั่ง
+                                            </span>
+                                        </div>
+                                    `).join('')}
+                                </div>
+                            </div>
+                        ` : ''}
+
+                        <!-- Contact Information -->
+                        <div class="bg-gradient-to-r from-neutral-100 to-neutral-50 rounded-2xl p-8 border-2 border-neutral-200">
+                            <h3 class="text-2xl font-bold text-neutral-800 mb-6">ติดต่อเรา</h3>
+                            <div class="grid md:grid-cols-2 gap-6">
+                                <div class="flex items-start gap-4">
+                                    <div class="w-12 h-12 ${service.color} rounded-xl flex items-center justify-center">
+                                        <i data-lucide="phone" class="w-6 h-6 text-white"></i>
+                                    </div>
+                                    <div>
+                                        <p class="text-sm text-neutral-600 mb-1">โทรศัพท์</p>
+                                        <p class="font-bold text-neutral-800">${service.contact}</p>
+                                    </div>
+                                </div>
+                                <div class="flex items-start gap-4">
+                                    <div class="w-12 h-12 ${service.color} rounded-xl flex items-center justify-center">
+                                        <i data-lucide="mail" class="w-6 h-6 text-white"></i>
+                                    </div>
+                                    <div>
+                                        <p class="text-sm text-neutral-600 mb-1">อีเมล</p>
+                                        <a href="mailto:${service.email}" class="font-bold text-neutral-800 hover:text-red-600 transition">${service.email}</a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- CTA -->
+                        <div class="flex gap-4">
+                            <button onclick="toggleConsultForm()" class="flex-1 ${service.color} text-white py-4 px-8 rounded-xl font-bold hover:shadow-xl transition flex items-center justify-center gap-3 transform hover:scale-105">
+                                <i data-lucide="send" class="w-5 h-5"></i>
+                                ขอใช้บริการ
+                            </button>
+                            <button onclick="window.location.href='mailto:${service.email}'" class="flex-1 bg-neutral-100 text-neutral-700 py-4 px-8 rounded-xl font-bold hover:bg-neutral-200 transition flex items-center justify-center gap-3">
+                                <i data-lucide="mail" class="w-5 h-5"></i>
+                                ส่งอีเมลสอบถาม
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        `;
+    }
+
+    function renderConsultForm() {
+        return `
+            <div class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/70 backdrop-blur-sm" onclick="closeConsultForm(event)">
+                <div class="bg-white rounded-3xl shadow-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto" onclick="event.stopPropagation()">
+                    <div class="bg-gradient-to-r from-red-900 to-orange-700 p-8 text-white">
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="flex items-center gap-4">
+                                <div class="w-14 h-14 bg-white/20 backdrop-blur-sm rounded-xl flex items-center justify-center">
+                                    <i data-lucide="send" class="w-7 h-7"></i>
+                                </div>
+                                <div>
+                                    <h2 class="text-3xl font-bold">ขอคำปรึกษานวัตกรรม</h2>
+                                    <p class="text-red-100">กรอกข้อมูลเพื่อติดต่อขอคำปรึกษา</p>
+                                </div>
+                            </div>
+                            <button onclick="closeConsultForm()" class="p-2 bg-black/20 hover:bg-black/40 rounded-full transition">
+                                <i data-lucide="x" class="w-6 h-6"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <form onsubmit="handleConsultSubmit(event)" class="p-8 space-y-6">
+                        <div>
+                            <label class="block text-sm font-bold text-neutral-700 mb-2">ชื่อ-นามสกุล *</label>
+                            <input 
+                                type="text" 
+                                required
+                                value="${state.consultFormData.name}"
+                                oninput="updateFormData('name', this.value)"
+                                class="w-full px-4 py-3 border-2 border-neutral-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-red-500 focus:border-transparent"
+                                placeholder="กรุณากรอกชื่อ-นามสกุล"
+                            />
+                        </div>
+
+                        <div>
+                            <label class="block text-sm font-bold text-neutral-700 mb-2">องค์กร/บริษัท</label>
+                            <input 
+                                type="text"
+                                value="${state.consultFormData.organization}"
+                                oninput="updateFormData('organization', this.value)"
+                                class="w-full px-4 py-3 border-2 border-neutral-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-red-500 focus:border-transparent"
+                                placeholder="ชื่อองค์กร/บริษัท (ถ้ามี)"
+                            />
+                        </div>
+
+                        <div class="grid md:grid-cols-2 gap-6">
+                            <div>
+                                <label class="block text-sm font-bold text-neutral-700 mb-2">อีเมล *</label>
+                                <input 
+                                    type="email"
+                                    required
+                                    value="${state.consultFormData.email}"
+                                    oninput="updateFormData('email', this.value)"
+                                    class="w-full px-4 py-3 border-2 border-neutral-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-red-500 focus:border-transparent"
+                                    placeholder="your.email@example.com"
+                                />
+                            </div>
+                            <div>
+                                <label class="block text-sm font-bold text-neutral-700 mb-2">เบอร์โทรศัพท์ *</label>
+                                <input 
+                                    type="tel"
+                                    required
+                                    value="${state.consultFormData.phone}"
+                                    oninput="updateFormData('phone', this.value)"
+                                    class="w-full px-4 py-3 border-2 border-neutral-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-red-500 focus:border-transparent"
+                                    placeholder="08X-XXX-XXXX"
+                                />
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="block text-sm font-bold text-neutral-700 mb-2">บริการที่สนใจ *</label>
+                            <select 
+                                required
+                                value="${state.consultFormData.service}"
+                                onchange="updateFormData('service', this.value)"
+                                class="w-full px-4 py-3 border-2 border-neutral-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-red-500 focus:border-transparent"
+                            >
+                                <option value="">-- เลือกบริการ --</option>
+                                ${servicesData.map(s => `<option value="${s.title}">${s.title}</option>`).join('')}
+                            </select>
+                        </div>
+
+                        <div>
+                            <label class="block text-sm font-bold text-neutral-700 mb-2">รายละเอียดเพิ่มเติม *</label>
+                            <textarea 
+                                required
+                                value="${state.consultFormData.message}"
+                                oninput="updateFormData('message', this.value)"
+                                rows="5"
+                                class="w-full px-4 py-3 border-2 border-neutral-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-red-500 focus:border-transparent resize-none"
+                                placeholder="กรุณาอธิบายรายละเอียดความต้องการของท่าน เช่น ปัญหาที่ต้องการแก้ไข, เป้าหมายของโครงการ, งบประมาณโดยประมาณ เป็นต้น"
+                            ></textarea>
+                        </div>
+
+                        <div class="bg-blue-50 border-2 border-blue-200 rounded-xl p-4">
+                            <div class="flex items-start gap-3">
+                                <i data-lucide="info" class="w-5 h-5 text-blue-600 flex-shrink-0 mt-0.5"></i>
+                                <p class="text-sm text-blue-800">
+                                    ทีมงานจะติดต่อกลับภายใน 1-2 วันทำการ เพื่อนัดหมายพูดคุยรายละเอียดเพิ่มเติม
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="flex gap-4">
+                            <button 
+                                type="submit"
+                                class="flex-1 bg-gradient-to-r from-red-600 to-orange-600 text-white py-4 px-6 rounded-xl font-bold hover:shadow-xl transition flex items-center justify-center gap-3 transform hover:scale-105"
+                            >
+                                <i data-lucide="send" class="w-5 h-5"></i>
+                                ส่งคำขอ
+                            </button>
+                            <button 
+                                type="button"
+                                onclick="closeConsultForm()"
+                                class="px-8 py-4 bg-neutral-100 text-neutral-700 rounded-xl font-bold hover:bg-neutral-200 transition"
+                            >
+                                ยกเลิก
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        `;
+    }
+
+    // Event handlers
+    function setActiveTab(tab) {
+        state.activeTab = tab;
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        render();
+    }
+
+    function updateSearch(value) {
+        state.searchTerm = value;
+        render();
+    }
+
+    function updateCategory(category) {
+        state.selectedCategory = category;
+        render();
+    }
+
+    function resetSearch() {
+        state.searchTerm = "";
+        state.selectedCategory = "All";
+        render();
+    }
+
+    function selectExpert(id) {
+        state.selectedExpert = id;
+        document.body.style.overflow = 'hidden';
+        render();
+    }
+
+    function selectService(id) {
+        state.selectedService = id;
+        document.body.style.overflow = 'hidden';
+        render();
+    }
+
+    function toggleConsultForm() {
+        state.showConsultForm = !state.showConsultForm;
+        state.selectedExpert = null;
+        state.selectedService = null;
+        document.body.style.overflow = state.showConsultForm ? 'hidden' : 'auto';
+        render();
+    }
+
+    function closeModal(event) {
+        if (event) event.stopPropagation();
+        state.selectedExpert = null;
+        document.body.style.overflow = 'auto';
+        render();
+    }
+
+    function closeServiceModal(event) {
+        if (event) event.stopPropagation();
+        state.selectedService = null;
+        document.body.style.overflow = 'auto';
+        render();
+    }
+
+    function closeConsultForm(event) {
+        if (event) event.stopPropagation();
+        state.showConsultForm = false;
+        document.body.style.overflow = 'auto';
+        render();
+    }
+
+    function updateFormData(field, value) {
+        state.consultFormData[field] = value;
+    }
+
+    function handleConsultSubmit(event) {
+        event.preventDefault();
+        alert('ขอบคุณสำหรับความสนใจ! ทีมงานจะติดต่อกลับโดยเร็วที่สุด');
+        state.showConsultForm = false;
+        state.consultFormData = {
+            name: "",
+            organization: "",
+            email: "",
+            phone: "",
+            service: "",
+            message: ""
+        };
+        document.body.style.overflow = 'auto';
+        render();
+    }
+
+    function toggleFAQ(index) {
+        const content = document.getElementById(`faq-${index}`);
+        const icon = document.getElementById(`faq-icon-${index}`);
+        
+        if (content.classList.contains('hidden')) {
+            content.classList.remove('hidden');
+            icon.style.transform = 'rotate(180deg)';
+        } else {
+            content.classList.add('hidden');
+            icon.style.transform = 'rotate(0deg)';
+        }
+    }
+
+    // Initialize
+    render();
+</script>
